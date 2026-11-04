@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inyati Turnkey Construction & Maintenance (Pty) Ltd // Sheet INY-A901</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2efe7;
+    --ink: #1d1c19;
+    --accent: #e85d04;
+    --accent-hover: #f37324;
+    --accent-gold: #ffb703;
+    --sand: #e6dfd1;
+    --gx: 24px;
+    --mono: 'Open Sans', Arial, sans-serif;
+    --display: 'Open Sans', Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { overflow-x: hidden; overscroll-behavior: none; -webkit-font-smoothing: antialiased; }
+  #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+  #track { height: 700vh; }
+
+  /* Viewport CAD registration brackets */
+  #cad-hud { position: fixed; inset: 10px; pointer-events: none; z-index: 5; }
+  #cad-hud .ch-c { position: absolute; width: 14px; height: 14px; border-color: rgba(29, 28, 25, 0.45); border-style: solid; }
+  #cad-hud .tl { left: 0; top: 0; border-width: 2px 0 0 2px; }
+  #cad-hud .tr { right: 0; top: 0; border-width: 2px 2px 0 0; }
+  #cad-hud .bl { left: 0; bottom: 0; border-width: 0 0 2px 2px; }
+  #cad-hud .br { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
+
+  /* Top Navigation Bar */
+  .bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 6;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px var(--gx) 0; pointer-events: none;
+  }
+  .brand-wrap {
+    display: flex; align-items: center; gap: 12px; pointer-events: auto;
+  }
+  .brand-logo-badge {
+    width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+    border: 2px solid var(--accent); background: #000; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .brand-logo-badge img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .brand-meta {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .brand-title {
+    font: 700 13px/1 var(--display); letter-spacing: .16em; text-transform: uppercase;
+    background: var(--ink); color: var(--paper); padding: 5px 9px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .brand-title::before { content: '◈'; color: var(--accent); font-size: 11px; }
+  .brand-title::after { content: ' // INY-A901'; color: var(--accent-gold); font-size: 10px; font-weight: 500; }
+  .brand-sub {
+    font: 600 9px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    color: rgba(29, 28, 25, 0.85); display: flex; align-items: center; gap: 8px; margin-left: 2px;
+  }
+  .brand-sub .nhbrc {
+    background: rgba(232, 93, 4, 0.15); color: var(--accent); padding: 1px 4px; font-weight: 700;
+  }
+
+  .nav-actions {
+    display: flex; align-items: center; gap: 10px; pointer-events: auto;
+  }
+  .phone-link {
+    font: 600 10px/1 var(--mono); letter-spacing: .1em; text-decoration: none;
+    color: var(--ink); background: rgba(242, 239, 231, 0.92); border: 1.5px solid rgba(29, 28, 25, 0.35);
+    padding: 9px 12px; transition: background .2s, border-color .2s; display: flex; align-items: center; gap: 6px;
+  }
+  .phone-link i { font-style: normal; color: var(--accent); font-weight: bold; }
+  .phone-link:hover { border-color: var(--ink); background: #fff; }
+  .cta {
+    font: 700 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+    border: 1.5px solid var(--accent); padding: 9px 16px; border-radius: 0;
+    color: var(--paper); background: var(--accent); text-decoration: none; pointer-events: auto;
+    cursor: pointer; transition: background .2s, border-color .2s, transform .15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .cta:hover { background: var(--accent-hover); border-color: var(--accent-hover); transform: translateY(-1px); }
+  .bar > * { opacity: 0; transition: opacity .7s; }
+  .ready .bar > * { opacity: 1; }
+
+  /* The sheet: everything that zooms with the paper */
+  #sheet {
+    position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 1;
+    transform-origin: 0 0; pointer-events: none; will-change: transform, opacity;
+  }
+  .top {
+    position: absolute; left: var(--gx); right: var(--gx); top: 52px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 32px;
+  }
+  h1 {
+    font: 600 27px/1.02 var(--display); letter-spacing: -.01em; text-transform: uppercase;
+    margin: 0; white-space: normal;
+  }
+  h1 em {
+    font-style: normal; color: var(--accent);
+    background: rgba(232, 93, 4, 0.12); padding: 0 8px; border-left: 3px solid var(--accent);
+    display: inline-block;
+  }
+  h1 .ln { display: block; overflow: hidden; vertical-align: top; padding: 0 .06em .08em 0; margin-bottom: 2px; }
+  h1 .ln > span { display: inline-block; transform: translateY(122%); opacity: 0; transition: transform 1.05s cubic-bezier(.2, .78, .14, 1), opacity .45s; }
+  .landed h1.hero .ln > span { transform: none; opacity: 1; }
+  .landed h1.hero .ln:nth-child(2) > span { transition-delay: .1s; }
+  .closing h1.hero .ln > span { transform: translateY(-122%); opacity: 0; transition-duration: .65s; transition-delay: 0s; }
+
+  .headcol { position: relative; flex: 1; min-width: 0; max-width: calc(100% - 612px); }
+  .closecol { position: absolute; left: 0; top: 0; width: 100%; max-width: 100%; pointer-events: none; }
+  @media (max-width: 700px) { .headcol { max-width: 100%; } .closecol { width: calc(100vw - 32px); } }
+  .closing .closecol { pointer-events: auto; }
+  .closing h1.close .ln > span { transform: none; opacity: 1; transition-delay: .3s; }
+  .closing h1.close .ln:nth-child(2) > span { transition-delay: .42s; }
+
+  .sub {
+    font: 500 9px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    margin: 5px 0 0 2px; color: rgba(29, 28, 25, 0.85);
+    opacity: 0; transform: translateY(5px); transition: opacity .8s .38s, transform .8s .38s;
+  }
+  .sub b { color: var(--accent); }
+  .landed .sub { opacity: 1; transform: none; }
+  body.closing .sub { opacity: 0; transition-delay: 0s; }
+
+  .close-row {
+    display: flex; align-items: center; gap: 14px; margin-top: 6px; max-width: 100%;
+    opacity: 0; transform: translateY(6px); transition: opacity .75s .55s, transform .75s .55s;
+  }
+  .closing .close-row { opacity: 1; transform: none; }
+  .sub2 {
+    font: 500 8.5px/1.35 var(--mono); letter-spacing: .05em; text-transform: uppercase;
+    margin: 0; max-width: 310px; white-space: normal; color: rgba(29, 28, 25, 0.85); flex: 1; min-width: 0;
+  }
+  .bigcta {
+    display: inline-flex; align-items: center; flex: none; cursor: pointer;
+    font: 700 9px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--paper); background: var(--accent); border: 1.5px solid var(--accent);
+    text-decoration: none; padding: 7px 13px; border-radius: 0; white-space: nowrap;
+    transition: background .2s, border-color .2s, transform .15s;
+  }
+  .bigcta i { font-style: normal; color: #fff; margin-left: 8px; font-weight: bold; }
+  .bigcta:hover { background: var(--accent-hover); border-color: var(--accent-hover); transform: translateY(-1px); }
+
+  #progSlot { width: 580px; height: 104px; flex: none; }
+
+  /* Six enlarged axonometric sequence tiles */
+  .grid {
+    position: absolute; left: var(--gx); right: var(--gx); top: 172px; bottom: 44px;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr);
+    column-gap: 16px; row-gap: 24px;
+  }
+  figure.tile {
+    margin: 0; display: flex; flex-direction: column; min-height: 0;
+  }
+  .frame {
+    flex: 1; min-height: 0; position: relative;
+    border: 1.5px solid rgba(29, 28, 25, 0.65);
+    background: rgba(242, 239, 231, 0.25);
+    opacity: 0; transition: opacity .65s;
+  }
+  .frame::before {
+    content: attr(data-num);
+    position: absolute; left: 8px; top: 6px;
+    font: 700 11px/1 var(--display); letter-spacing: .12em;
+    color: var(--ink); background: rgba(242, 239, 231, 0.92);
+    padding: 3px 6px; border: 1px solid rgba(29, 28, 25, 0.22);
+  }
+  .sheeton .frame { opacity: 1; }
+  figcaption {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 600 10.5px/1 var(--display); letter-spacing: .12em; text-transform: uppercase;
+    margin-top: 7px; padding-top: 2px;
+    opacity: 0; transition: opacity .55s;
+  }
+  figcaption .nm b { color: var(--accent); margin-right: 6px; font-weight: 700; }
+  figcaption .wk {
+    font: 500 9.5px/1 var(--mono); letter-spacing: .1em;
+    color: rgba(29, 28, 25, 0.58); transition: color .4s, opacity .4s;
+  }
+  figcaption.go { opacity: 1; }
+  figcaption.done .wk { color: var(--ink); font-weight: 600; }
+
+  /* Sheet footer & scroll prompt */
+  .sheet-foot {
+    position: absolute; left: var(--gx); right: var(--gx); bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    font: 600 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(29, 28, 25, 0.65);
+    border-top: 1px solid rgba(29, 28, 25, 0.22); padding-top: 10px;
+    opacity: 0; transition: opacity .7s;
+  }
+  .sheeton .sheet-foot { opacity: 1; }
+  .hint {
+    position: absolute; left: 50%; bottom: 13px; transform: translateX(-50%);
+    font: 600 10px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase;
+    background: var(--ink); color: var(--paper); padding: 7px 14px;
+    opacity: 0; transition: opacity .6s; white-space: nowrap; border-left: 3px solid var(--accent);
+  }
+  .hint i { font-style: normal; color: var(--accent-gold); margin-right: 6px; }
+  .hint.on { opacity: 1; }
+
+  /* The programme: loader -> sheet schedule -> site HUD */
+  #prog {
+    position: fixed; z-index: 4; left: 0; top: 0; width: 580px;
+    font: 500 9px var(--mono); letter-spacing: .1em; text-transform: uppercase;
+    transform-origin: 0 0; pointer-events: none;
+  }
+  #prog.fly {
+    transition: transform 1.0s cubic-bezier(.65, 0, .2, 1), left 1.0s cubic-bezier(.65, 0, .2, 1), top 1.0s cubic-bezier(.65, 0, .2, 1), opacity .45s;
+  }
+  #prog .rows { position: relative; }
+  #prog .row { display: grid; grid-template-columns: var(--lab, 158px) 1fr; align-items: center; height: 12px; }
+  #prog .row span { white-space: nowrap; opacity: .92; }
+  #prog .trk { position: relative; height: 5px; border-top: 1px solid rgba(29, 28, 25, .18); }
+  #prog .plan {
+    position: absolute; top: -3px; height: 5px; background: rgba(29, 28, 25, .22);
+    transform-origin: 0 0; transform: scaleX(0); transition: transform .42s cubic-bezier(.3, .7, .2, 1);
+  }
+  #prog .plan.in { transform: none; }
+  #prog .done { position: absolute; inset: 0; background: var(--accent); transform-origin: 0 0; transform: scaleX(0); }
+  #prog .now {
+    position: absolute; top: -6px; bottom: -4px; width: 1.5px;
+    background: var(--accent); opacity: 0; transition: opacity .35s;
+  }
+  #prog .now b {
+    position: absolute; bottom: 100%; left: 0; transform: translateX(-50%);
+    font: 600 9px/1 var(--mono); color: var(--paper); background: var(--accent);
+    padding: 2px 5px; white-space: nowrap; margin-bottom: 2px;
+  }
+  #prog.clock .now { opacity: 1; }
+  #prog .foot { display: flex; justify-content: space-between; margin-top: 10px; opacity: .82; transition: opacity .35s; }
+  #prog.docked .foot { opacity: 0; }
+  #prog.hud { color: var(--ink); --lab: 146px !important; }
+  #prog.hud .row { height: 11px; }
+  @media (min-width: 701px) { #prog.hud { font-size: 8.5px; } }
+  #prog .rowsbg { display: none; }
+  #prog.hud .rowsbg {
+    display: block; position: absolute; inset: -22px -12px -8px -12px;
+    background: rgba(242, 239, 231, 0.94);
+    border: 1px solid rgba(29, 28, 25, 0.28); border-left: 3px solid var(--accent);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+
+  /* Dive & site technical HUD */
+  #hud { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+  .chip {
+    position: absolute; left: var(--gx); top: 56px;
+    font: 600 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+    background: var(--ink); color: var(--paper); padding: 7px 14px;
+    border-left: 3px solid var(--accent);
+    opacity: 0; transition: opacity .4s; white-space: nowrap;
+  }
+  .chip.on { opacity: 1; }
+  .chip i { font-style: normal; color: var(--accent-gold); font-weight: 600; }
+  #notes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #notes text { font: 600 9.5px var(--mono); letter-spacing: .11em; fill: var(--ink); text-transform: uppercase; }
+  #notes .acc { fill: var(--accent); font-weight: 700; }
+  #notes rect.nbg { fill: rgba(242, 239, 231, 0.92); stroke: rgba(29, 28, 25, 0.25); stroke-width: 0.5px; }
+
+  /* Floating Quick Action Pill */
+  #quick-consult {
+    position: fixed; right: var(--gx); bottom: 18px; z-index: 6;
+    display: flex; align-items: center; gap: 8px;
+    background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink);
+    padding: 8px 14px; font: 700 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    cursor: pointer; transition: background .2s, border-color .2s, transform .15s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  #quick-consult i { font-style: normal; color: var(--accent); }
+  #quick-consult:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+
+  /* Modal Dialog for Lead Capture */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 20; background: rgba(17, 16, 14, 0.75);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: auto; }
+  .modal-card {
+    background: var(--paper); color: var(--ink); width: 100%; max-width: 640px;
+    border: 2px solid var(--ink); box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+    transform: translateY(20px) scale(0.98); transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+    position: relative; overflow: hidden;
+  }
+  .modal-overlay.open .modal-card { transform: none; }
+  .modal-header {
+    background: var(--ink); color: var(--paper); padding: 18px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 3px solid var(--accent);
+  }
+  .modal-header-brand {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .modal-header-logo {
+    width: 38px; height: 38px; border-radius: 50%; overflow: hidden;
+    border: 1.5px solid var(--accent);
+  }
+  .modal-header-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .modal-header-text h3 {
+    margin: 0; font: 700 15px/1.1 var(--display); letter-spacing: .12em; text-transform: uppercase;
+  }
+  .modal-header-text p {
+    margin: 3px 0 0; font: 500 9.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    color: rgba(242, 239, 231, 0.75);
+  }
+  .modal-close {
+    background: transparent; border: 1px solid rgba(242, 239, 231, 0.3); color: var(--paper);
+    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font: 600 16px/1 var(--mono); transition: background .2s, border-color .2s;
+  }
+  .modal-close:hover { background: var(--accent); border-color: var(--accent); }
+  .modal-body {
+    padding: 24px; max-height: calc(85vh - 80px); overflow-y: auto;
+  }
+  .form-section-title {
+    font: 700 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .form-section-title::after {
+    content: ''; flex: 1; height: 1px; background: rgba(29, 28, 25, 0.18);
+  }
+  .form-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;
+  }
+  @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+  .form-field { display: flex; flex-direction: column; gap: 6px; }
+  .form-field.full { grid-column: 1 / -1; }
+  .form-label {
+    font: 600 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    color: rgba(29, 28, 25, 0.75);
+  }
+  .form-input, .form-select, .form-textarea {
+    font: 500 12px/1.4 var(--mono); background: #fff; color: var(--ink);
+    border: 1.5px solid rgba(29, 28, 25, 0.35); padding: 9px 12px; border-radius: 0;
+    outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 2px rgba(232, 93, 4, 0.2);
+  }
+  .form-textarea { resize: vertical; min-height: 60px; }
+  .badge-radios {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+  }
+  .badge-radio {
+    position: relative; display: flex; align-items: center; padding: 10px 12px;
+    border: 1.5px solid rgba(29, 28, 25, 0.3); background: rgba(242, 239, 231, 0.6);
+    cursor: pointer; font: 600 10.5px/1.2 var(--mono); text-transform: uppercase;
+    transition: all .2s; user-select: none;
+  }
+  .badge-radio input { position: absolute; opacity: 0; }
+  .badge-radio.active {
+    border-color: var(--accent); background: #fff; color: var(--accent);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .modal-actions {
+    display: flex; gap: 12px; align-items: center; justify-content: flex-end;
+    margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(29, 28, 25, 0.18);
+  }
+  .btn-submit {
+    font: 700 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+    background: var(--accent); color: var(--paper); border: 1.5px solid var(--accent);
+    padding: 13px 22px; cursor: pointer; transition: background .2s, transform .15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-submit:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-wa {
+    font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+    background: #25d366; color: #fff; border: 1.5px solid #25d366; text-decoration: none;
+    padding: 12px 16px; display: inline-flex; align-items: center; gap: 6px;
+    transition: background .2s;
+  }
+  .btn-wa:hover { background: #20ba5a; }
+
+  /* Success View */
+  .quote-success {
+    display: none; text-align: center; padding: 30px 10px;
+  }
+  .quote-success.show { display: block; }
+  .quote-success-icon {
+    width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 50%;
+    background: rgba(232, 93, 4, 0.12); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; border: 2px solid var(--accent);
+  }
+  .quote-success h4 {
+    font: 700 20px/1.2 var(--display); text-transform: uppercase; margin: 0 0 8px;
+  }
+  .quote-ref-badge {
+    display: inline-block; font: 700 12px/1 var(--mono); letter-spacing: .14em;
+    background: var(--ink); color: var(--paper); padding: 6px 14px; margin: 8px 0 16px;
+    border-left: 3px solid var(--accent);
+  }
+  .quote-success p {
+    font: 500 11px/1.6 var(--mono); max-width: 460px; margin: 0 auto 20px;
+    color: rgba(29, 28, 25, 0.85);
+  }
+
+  @media (max-width: 700px) {
+    :root { --gx: 14px; }
+    #cad-hud { inset: 6px; }
+    .bar { padding-top: 12px; }
+    .brand-logo-badge { width: 34px; height: 34px; }
+    .brand-title { font-size: 10px; padding: 4px 7px; }
+    .brand-sub { font-size: 7.5px; }
+    .phone-link { display: none; }
+    .cta { font-size: 8.5px; padding: 6px 10px; }
+    .top { flex-direction: column; top: 48px; gap: 0; }
+    h1 { font-size: 28px; white-space: normal; }
+    h1 .ln { display: block; }
+    .sub { margin-top: 6px; font-size: 8.5px; max-width: 310px; }
+    .close-row { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 8px; }
+    .sub2 { font-size: 8.5px; max-width: 310px; }
+    .bigcta { font-size: 9.5px; padding: 9px 14px; }
+    #progSlot { width: 100%; height: 96px; margin-top: 12px; }
+    .grid {
+      top: 256px; bottom: 42px;
+      grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr);
+      column-gap: 10px; row-gap: 16px;
+    }
+    .frame::before { font-size: 9.5px; padding: 2px 5px; left: 5px; top: 5px; }
+    figcaption { font-size: 8.5px; letter-spacing: .06em; margin-top: 4px; white-space: nowrap; }
+    figcaption .wk { font-size: 8px; }
+    .sheet-foot { display: none; }
+    #prog { font-size: 8px; }
+    #prog .row { height: 10.5px; }
+    .chip { top: 48px; font-size: 8.5px; padding: 6px 10px; }
+    #quick-consult { font-size: 9px; padding: 6px 10px; bottom: 12px; }
+    .badge-radios { grid-template-columns: 1fr; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="cad-hud"><div class="ch-c tl"></div><div class="ch-c tr"></div><div class="ch-c bl"></div><div class="ch-c br"></div></div>
+
+<!-- Top Navigation Bar -->
+<header class="bar">
+  <div class="brand-wrap">
+    <div class="brand-logo-badge">
+      <img src="assets/inyati_logo.jpg" alt="Inyati African Lion Crest" />
+    </div>
+    <div class="brand-meta">
+      <div class="brand-title">Inyati Turnkey</div>
+      <div class="brand-sub">Construction &amp; Maintenance <span class="nhbrc">NHBRC</span></div>
+    </div>
+  </div>
+  <div class="nav-actions">
+    <a class="phone-link" href="tel:+27118457000"><i>✆</i> +27 (0)11 845 7000</a>
+    <button class="cta quote-trigger" type="button">Request a Turnkey Quote</button>
+  </div>
+</header>
+
+<!-- Main CAD Sequence Sheet -->
+<div id="sheet">
+  <div class="top">
+    <div class="headcol">
+      <h1 class="hero"><span class="ln"><span>Thirty-eight weeks,</span></span> <span class="ln"><span><em>turnkey reality.</em></span></span></h1>
+      <p class="sub">Architectural sequence // Contemporary African turnkey residence // <b>Inyati Turnkey</b></p>
+      <div class="closecol">
+        <h1 class="close"><span class="ln"><span>Your turnkey home,</span></span> <span class="ln"><span><em>built to perfection.</em></span></span></h1>
+        <div class="close-row">
+          <p class="sub2">Bespoke residential &amp; commercial turnkey construction. On time, on budget, and fully NHBRC certified across South Africa.</p>
+          <button class="bigcta quote-trigger" type="button">Request a Turnkey Quote<i>&rarr;</i></button>
+        </div>
+      </div>
+    </div>
+    <div id="progSlot"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="sheet-foot">
+    <span>DWG // INY-A901 · AXONOMETRIC PROJECTION 1:100</span>
+    <span>INYATI TURNKEY CONSTRUCTION &amp; MAINTENANCE (PTY) LTD</span>
+    <span>STATUS // NHBRC STAGES 01–06 VERIFIED</span>
+  </div>
+  <div class="hint" id="hint"><i>&darr;</i>Scroll to break ground</div>
+</div>
+
+<div id="prog"></div>
+<div id="hud">
+  <svg id="notes"></svg>
+  <div class="chip" id="chip"></div>
+</div>
+
+<button id="quick-consult" class="quote-trigger" type="button"><i>◈</i> Request Quote</button>
+<div id="track"></div>
+
+<!-- Turnkey Lead Capture Modal -->
+<div class="modal-overlay" id="quoteModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-header-brand">
+        <div class="modal-header-logo">
+          <img src="assets/inyati_logo.jpg" alt="Inyati Crest" />
+        </div>
+        <div class="modal-header-text">
+          <h3>Inyati Turnkey Project Estimation</h3>
+          <p>Bespoke Residential &amp; Commercial Construction</p>
+        </div>
+      </div>
+      <button class="modal-close" id="modalCloseBtn" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="quoteForm">
+        <div class="form-section-title">01 // Project Scope &amp; Classification</div>
+        <div class="form-field full" style="margin-bottom: 16px;">
+          <label class="form-label">Select Development Type</label>
+          <div class="badge-radios">
+            <label class="badge-radio active"><input type="radio" name="projectType" value="Luxury Turnkey Residence" checked>Luxury Turnkey Residence</label>
+            <label class="badge-radio"><input type="radio" name="projectType" value="Commercial Construction">Commercial Development</label>
+            <label class="badge-radio"><input type="radio" name="projectType" value="Major Renovation & Addition">Major Architectural Renovation</label>
+            <label class="badge-radio"><input type="radio" name="projectType" value="Turnkey Maintenance Contract">Property Maintenance Contract</label>
+          </div>
+        </div>
+
+        <div class="form-section-title">02 // Stand Status &amp; Region</div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="siteStatus">Stand / Land Status</label>
+            <select class="form-select" id="siteStatus" name="siteStatus">
+              <option value="Titled Stand Acquired">Titled Stand Acquired (Ready to Build)</option>
+              <option value="Architectural Plans Ready">Architectural Plans Approved</option>
+              <option value="Full Turnkey Required">Full Turnkey (Design, Council &amp; Build)</option>
+              <option value="Site Survey Needed">Need Geotechnical &amp; Site Assessment</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="location">Location / Province</label>
+            <select class="form-select" id="location" name="location">
+              <option value="Gauteng (Joburg / Sandton / Pretoria)">Gauteng (Joburg / Sandton / Pretoria)</option>
+              <option value="Western Cape (Cape Town / Winelands)">Western Cape (Cape Town / Winelands)</option>
+              <option value="KwaZulu-Natal (Durban / North Coast)">KwaZulu-Natal (Ballito / Umhlanga)</option>
+              <option value="Mpumalanga / North West / Other">Mpumalanga / North West / Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section-title">03 // Estimated Budget &amp; Client Details</div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="budget">Target Investment Range</label>
+            <select class="form-select" id="budget" name="budget">
+              <option value="R3.5M – R6.0M">R3.5M – R6.0M</option>
+              <option value="R6.0M – R12.0M" selected>R6.0M – R12.0M</option>
+              <option value="R12.0M – R25.0M">R12.0M – R25.0M</option>
+              <option value="R25.0M+">R25.0M+ (Bespoke Estate)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="fullName">Client Full Name *</label>
+            <input class="form-input" type="text" id="fullName" name="fullName" placeholder="e.g. David Ndlovu" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="phone">Phone / WhatsApp *</label>
+            <input class="form-input" type="tel" id="phone" name="phone" placeholder="+27 82 000 0000" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="email">Email Address *</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="client@example.co.za" required>
+          </div>
+          <div class="form-field full">
+            <label class="form-label" for="notesField">Architectural Preferences / Project Notes</label>
+            <textarea class="form-textarea" id="notesField" name="notesField" placeholder="Face-brick accents, solar PV requirements, covered verandah, timeline expectations..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a class="btn-wa" href="https://wa.me/27118457000?text=Hello%20Inyati%20Turnkey%20Construction,%20I%20would%20like%20to%20inquire%20about%20a%20turnkey%20construction%20project." target="_blank" rel="noopener">
+            <span>💬 Chat via WhatsApp</span>
+          </a>
+          <button class="btn-submit" type="submit">Submit Turnkey Brief &rarr;</button>
+        </div>
+      </form>
+
+      <div class="quote-success" id="quoteSuccess">
+        <div class="quote-success-icon">✓</div>
+        <h4>Turnkey Brief Registered</h4>
+        <div class="quote-ref-badge" id="quoteRefNumber">REF // INY-2026-8492</div>
+        <p>Thank you for trusting Inyati Turnkey Construction &amp; Maintenance. A dedicated senior project estimator has received your specification and will contact you within 24 hours to schedule your preliminary site consultation.</p>
+        <button class="btn-submit" id="quoteDoneBtn" type="button">Return to 3D Sequence</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/programme.js"></script>
+<script type="module" src="js/main.js"></script>
+<script>
+  // Turnkey Quote Modal Interactive Controls
+  const modal = document.getElementById('quoteModal');
+  const openBtns = document.querySelectorAll('.quote-trigger');
+  const closeBtn = document.getElementById('modalCloseBtn');
+  const doneBtn = document.getElementById('quoteDoneBtn');
+  const quoteForm = document.getElementById('quoteForm');
+  const quoteSuccess = document.getElementById('quoteSuccess');
+  const quoteRef = document.getElementById('quoteRefNumber');
+
+  function openModal() {
+    modal.classList.add('open');
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'OPEN_CONSULTATION' }, '*');
+    }
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+  }
+
+  openBtns.forEach(btn => btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openModal();
+  }));
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (doneBtn) doneBtn.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // Radio button styling
+  document.querySelectorAll('.badge-radio input').forEach(radio => {
+    radio.addEventListener('change', () => {
+      document.querySelectorAll('.badge-radio').forEach(lbl => lbl.classList.remove('active'));
+      radio.closest('.badge-radio').classList.add('active');
+    });
+  });
+
+  // Quote Form Submission
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ref = 'INY-2026-' + Math.floor(1000 + Math.random() * 9000);
+      quoteRef.textContent = 'REF // ' + ref;
+      quoteForm.style.display = 'none';
+      quoteSuccess.classList.add('show');
+    });
+  }
+</script>
+</body>
+</html>
