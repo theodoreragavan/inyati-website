@@ -67,7 +67,7 @@ export default function RegionalCoverage() {
                   {currentHub.primaryHub}
                 </h3>
                 <p className="mt-2 text-xs sm:text-sm text-[#57534e] leading-relaxed">
-                  {currentHub.coverageDescription}
+                  {currentHub.teamFocus}
                 </p>
               </div>
 

@@ -63,7 +63,7 @@ export default function TurnkeyProcess({ onOpenConsultation }: TurnkeyProcessPro
                         </div>
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#57534e] bg-[#f2ede4] px-2.5 py-0.5 rounded border border-[#ded7cb]">
                           <Clock className="w-3 h-3 text-[#e85d04]" />
-                          {step.duration}
+                          {step.durationEstimate}
                         </span>
                       </div>
 
