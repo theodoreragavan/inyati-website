@@ -22,10 +22,15 @@ export default function Footer() {
           {/* Col 1: Brand & Tagline */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#f37324] to-[#b45309] p-0.5 shadow-md">
-                <div className="w-full h-full bg-[#181714] rounded-[6px] flex items-center justify-center">
-                  <span className="font-bold text-[#f37324] text-sm">IN</span>
-                </div>
+              <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#f37324]/50 shadow-md bg-[#181714] flex items-center justify-center flex-shrink-0">
+                <img
+                  src="/assets/inyati_logo.jpg"
+                  alt="Inyati Turnkey Construction & Maintenance"
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = '/hero-3d/assets/inyati_logo.jpg';
+                  }}
+                />
               </div>
               <div>
                 <span className="font-extrabold text-[#fbf9f5] text-base block tracking-tight">

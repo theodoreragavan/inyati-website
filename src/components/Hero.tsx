@@ -3,15 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
-import { inyatiCompanyInfo } from '../data/inyatiContent.ts';
+import React from 'react';
 import Hero3D from './Hero3D.tsx';
 import {
   ShieldCheck,
   Award,
   MapPin,
-  Film,
-  X,
   ChevronDown,
 } from 'lucide-react';
 
@@ -20,8 +17,6 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenConsultation }: HeroProps) {
-  const [showVideoModal, setShowVideoModal] = useState(false);
-
   const scrollToServices = () => {
     const el = document.getElementById('services');
     if (el) {
@@ -63,8 +58,8 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
               <span className="font-semibold text-[#1d1c19]">"You dream it. We build it."</span> Complete structural execution from architectural blueprint modeling to certified handover. Fixed-price contracts, dedicated on-site supervision, and direct communication with founder Yathin Maharaj.
             </p>
 
-            {/* Subtle exploration links - non-intrusive */}
-            <div className="pt-3 flex items-center justify-center gap-4">
+            {/* Subtle exploration link */}
+            <div className="pt-3 flex items-center justify-center">
               <button
                 onClick={scrollToServices}
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1d1c19] hover:text-[#e85d04] transition-colors py-2 px-3 rounded hover:bg-[#f2ede4]"
@@ -72,46 +67,10 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
                 <span>Explore Capabilities & Scope</span>
                 <ChevronDown className="w-4 h-4 text-[#e85d04]" />
               </button>
-
-              <button
-                onClick={() => setShowVideoModal(true)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57534e] hover:text-[#1d1c19] transition-colors py-2 px-3 rounded hover:bg-[#f2ede4]"
-              >
-                <Film className="w-3.5 h-3.5 text-[#e85d04]" />
-                <span>Watch Job Site Reel</span>
-              </button>
             </div>
           </div>
         </div>
       </div>
-
-      {/* Video Modal if user requests ambient site footage */}
-      {showVideoModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div className="relative w-full max-w-4xl bg-[#141311] rounded-xl overflow-hidden border border-[#2d2b27] shadow-2xl">
-            <button
-              onClick={() => setShowVideoModal(false)}
-              className="absolute top-4 right-4 z-10 p-2 rounded-lg bg-[#1e1d1a]/80 text-[#fbf9f5] hover:bg-[#2d2b27] transition-all"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <div className="aspect-video w-full">
-              <video
-                autoPlay
-                controls
-                playsInline
-                className="w-full h-full object-cover"
-                poster="https://images.unsplash.com/photo-1541888946425-d0fbb18615f8?auto=format&fit=crop&w=1920&q=80"
-              >
-                <source
-                  src="https://assets.mixkit.co/videos/preview/mixkit-modern-building-construction-site-41279-large.mp4"
-                  type="video/mp4"
-                />
-              </video>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

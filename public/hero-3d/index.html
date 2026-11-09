@@ -4,6 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Inyati Turnkey Construction & Maintenance (Pty) Ltd // Sheet INY-A901</title>
+<script>
+window.__externalProgress = 0;
+window.setScrollProgress = function(p) {
+  if (typeof p === 'number' && !isNaN(p)) {
+    window.__externalProgress = Math.max(0, Math.min(1, p));
+  }
+};
+window.addEventListener('message', function(e) {
+  if (e.data && typeof e.data.scrollProgress === 'number') {
+    window.__externalProgress = Math.max(0, Math.min(1, e.data.scrollProgress));
+  }
+});
+window.addEventListener('error', function(e) {
+  console.error("HERO ERROR:", e.error || e.message);
+});
+window.addEventListener('unhandledrejection', function(e) {
+  console.error("HERO UNHANDLED REJECTION:", e.reason);
+});
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
@@ -18,75 +37,35 @@
     --gx: 24px;
     --mono: 'Open Sans', Arial, sans-serif;
     --display: 'Open Sans', Arial, sans-serif;
+    --nav-clearance: 112px;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--paper); color: var(--ink); }
-  body { overflow-x: hidden; overscroll-behavior: none; -webkit-font-smoothing: antialiased; }
+  html, body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    overflow: hidden !important;
+    height: 100vh;
+    width: 100vw;
+  }
+  body {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+  }
   #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
-  #track { height: 700vh; }
+  #track { display: none !important; height: 0 !important; }
 
   /* Viewport CAD registration brackets */
-  #cad-hud { position: fixed; inset: 10px; pointer-events: none; z-index: 5; }
+  #cad-hud { position: fixed; top: var(--nav-clearance); left: 10px; right: 10px; bottom: 10px; pointer-events: none; z-index: 5; }
   #cad-hud .ch-c { position: absolute; width: 14px; height: 14px; border-color: rgba(29, 28, 25, 0.45); border-style: solid; }
   #cad-hud .tl { left: 0; top: 0; border-width: 2px 0 0 2px; }
   #cad-hud .tr { right: 0; top: 0; border-width: 2px 2px 0 0; }
   #cad-hud .bl { left: 0; bottom: 0; border-width: 0 0 2px 2px; }
   #cad-hud .br { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
 
-  /* Top Navigation Bar */
-  .bar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 6;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 16px var(--gx) 0; pointer-events: none;
-  }
-  .brand-wrap {
-    display: flex; align-items: center; gap: 12px; pointer-events: auto;
-  }
-  .brand-logo-badge {
-    width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
-    border: 2px solid var(--accent); background: #000; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-  }
-  .brand-logo-badge img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-  }
-  .brand-meta {
-    display: flex; flex-direction: column; gap: 2px;
-  }
-  .brand-title {
-    font: 700 13px/1 var(--display); letter-spacing: .16em; text-transform: uppercase;
-    background: var(--ink); color: var(--paper); padding: 5px 9px; display: inline-flex; align-items: center; gap: 6px;
-  }
-  .brand-title::before { content: '◈'; color: var(--accent); font-size: 11px; }
-  .brand-title::after { content: ' // INY-A901'; color: var(--accent-gold); font-size: 10px; font-weight: 500; }
-  .brand-sub {
-    font: 600 9px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase;
-    color: rgba(29, 28, 25, 0.85); display: flex; align-items: center; gap: 8px; margin-left: 2px;
-  }
-  .brand-sub .nhbrc {
-    background: rgba(232, 93, 4, 0.15); color: var(--accent); padding: 1px 4px; font-weight: 700;
-  }
-
-  .nav-actions {
-    display: flex; align-items: center; gap: 10px; pointer-events: auto;
-  }
-  .phone-link {
-    font: 600 10px/1 var(--mono); letter-spacing: .1em; text-decoration: none;
-    color: var(--ink); background: rgba(242, 239, 231, 0.92); border: 1.5px solid rgba(29, 28, 25, 0.35);
-    padding: 9px 12px; transition: background .2s, border-color .2s; display: flex; align-items: center; gap: 6px;
-  }
-  .phone-link i { font-style: normal; color: var(--accent); font-weight: bold; }
-  .phone-link:hover { border-color: var(--ink); background: #fff; }
-  .cta {
-    font: 700 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
-    border: 1.5px solid var(--accent); padding: 9px 16px; border-radius: 0;
-    color: var(--paper); background: var(--accent); text-decoration: none; pointer-events: auto;
-    cursor: pointer; transition: background .2s, border-color .2s, transform .15s;
-    display: inline-flex; align-items: center; gap: 6px;
-  }
-  .cta:hover { background: var(--accent-hover); border-color: var(--accent-hover); transform: translateY(-1px); }
-  .bar > * { opacity: 0; transition: opacity .7s; }
-  .ready .bar > * { opacity: 1; }
+  /* Top Navigation Bar - Hidden to maintain a single unified webpage header tab */
+  .bar { display: none !important; }
 
   /* The sheet: everything that zooms with the paper */
   #sheet {
@@ -94,7 +73,7 @@
     transform-origin: 0 0; pointer-events: none; will-change: transform, opacity;
   }
   .top {
-    position: absolute; left: var(--gx); right: var(--gx); top: 52px;
+    position: absolute; left: var(--gx); right: var(--gx); top: var(--nav-clearance);
     display: flex; justify-content: space-between; align-items: flex-start; gap: 32px;
   }
   h1 {
@@ -151,7 +130,7 @@
 
   /* Six enlarged axonometric sequence tiles */
   .grid {
-    position: absolute; left: var(--gx); right: var(--gx); top: 172px; bottom: 44px;
+    position: absolute; left: var(--gx); right: var(--gx); top: calc(var(--nav-clearance) + 104px); bottom: 44px;
     display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr);
     column-gap: 16px; row-gap: 24px;
   }
@@ -250,11 +229,11 @@
   /* Dive & site technical HUD */
   #hud { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
   .chip {
-    position: absolute; left: var(--gx); top: 56px;
-    font: 600 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
-    background: var(--ink); color: var(--paper); padding: 7px 14px;
-    border-left: 3px solid var(--accent);
-    opacity: 0; transition: opacity .4s; white-space: nowrap;
+    position: absolute; left: var(--gx); top: var(--nav-clearance);
+    font: 600 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+    background: var(--ink); color: var(--paper); padding: 8px 16px;
+    border-left: 3px solid var(--accent); box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    opacity: 0; transition: opacity .4s; white-space: nowrap; z-index: 10;
   }
   .chip.on { opacity: 1; }
   .chip i { font-style: normal; color: var(--accent-gold); font-weight: 600; }
@@ -403,36 +382,105 @@
   }
 
   @media (max-width: 700px) {
-    :root { --gx: 14px; }
-    #cad-hud { inset: 6px; }
-    .bar { padding-top: 12px; }
+    :root { --gx: 14px; --nav-clearance: 92px; }
+    #cad-hud { position: fixed; top: 80px; left: 6px; right: 6px; bottom: 6px; }
+    .bar { display: none !important; }
     .brand-logo-badge { width: 34px; height: 34px; }
     .brand-title { font-size: 10px; padding: 4px 7px; }
     .brand-sub { font-size: 7.5px; }
     .phone-link { display: none; }
     .cta { font-size: 8.5px; padding: 6px 10px; }
-    .top { flex-direction: column; top: 48px; gap: 0; }
-    h1 { font-size: 28px; white-space: normal; }
+    .top { flex-direction: column; top: var(--nav-clearance); gap: 0; }
+    h1 { font-size: 20px; line-height: 1.1; margin: 0; white-space: normal; }
     h1 .ln { display: block; }
-    .sub { margin-top: 6px; font-size: 8.5px; max-width: 310px; }
-    .close-row { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 8px; }
-    .sub2 { font-size: 8.5px; max-width: 310px; }
-    .bigcta { font-size: 9.5px; padding: 9px 14px; }
-    #progSlot { width: 100%; height: 96px; margin-top: 12px; }
+    .sub { margin-top: 4px; font-size: 8px; line-height: 1.25; max-width: 100%; }
+    .close-row { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 6px; }
+    .sub2 { font-size: 8px; max-width: 100%; }
+    .bigcta { font-size: 9px; padding: 8px 12px; }
+    #progSlot { width: 100%; height: 68px; margin-top: 6px; }
     .grid {
-      top: 256px; bottom: 42px;
+      top: calc(var(--nav-clearance) + 144px); bottom: 44px;
       grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr);
-      column-gap: 10px; row-gap: 16px;
+      column-gap: 10px; row-gap: 14px;
     }
-    .frame::before { font-size: 9.5px; padding: 2px 5px; left: 5px; top: 5px; }
-    figcaption { font-size: 8.5px; letter-spacing: .06em; margin-top: 4px; white-space: nowrap; }
-    figcaption .wk { font-size: 8px; }
+    .frame::before { font-size: 9px; padding: 2px 4px; left: 4px; top: 4px; }
+    figcaption {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 4px;
+      font-size: 7.5px; letter-spacing: .04em; margin-top: 3px; min-width: 0;
+    }
+    figcaption .nm {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0;
+    }
+    figcaption .nm b { margin-right: 4px; }
+    figcaption .wk {
+      flex: none; font-size: 7px; opacity: 0.85; white-space: nowrap;
+    }
+    .hint {
+      left: 14px; right: auto; bottom: 12px; transform: none;
+      font-size: 8px; letter-spacing: .12em; padding: 5px 9px;
+      max-width: calc(100vw - 160px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
     .sheet-foot { display: none; }
-    #prog { font-size: 8px; }
-    #prog .row { height: 10.5px; }
-    .chip { top: 48px; font-size: 8.5px; padding: 6px 10px; }
-    #quick-consult { font-size: 9px; padding: 6px 10px; bottom: 12px; }
+    #prog { font-size: 7px; --lab: 96px !important; }
+    #prog .row { height: 8px; }
+    #prog .trk { height: 4px; }
+    #prog .plan { height: 4px; top: -2px; }
+    #prog .now b { font-size: 7px; padding: 1px 3px; }
+    #prog.docked .foot { display: none !important; }
+    #prog.hud { --lab: 106px !important; font-size: 7.5px; }
+    #prog.hud .row { height: 9.5px; }
+    #prog.hud .rowsbg { inset: -16px -8px -6px -8px; }
+    #prog.hud .now b { font-size: 7.5px; padding: 1.5px 4px; }
+    .chip { top: var(--nav-clearance); font-size: 8px; padding: 5px 10px; max-width: calc(100vw - 24px); }
+    body.closing #prog {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    body.closing #progSlot {
+      height: 0 !important;
+      margin: 0 !important;
+    }
+    body.closing .closecol {
+      position: relative !important;
+      width: 100% !important;
+      pointer-events: auto !important;
+    }
+    body.closing .headcol h1.hero,
+    body.closing .headcol .sub {
+      display: none !important;
+    }
+    body.closing .close-row {
+      margin-top: 6px;
+      gap: 6px;
+    }
+    body.closing .sub2 {
+      font-size: 8px;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    body.closing .bigcta {
+      margin-top: 4px;
+      font-size: 9px;
+      padding: 7px 12px;
+    }
+    #quick-consult { display: none !important; }
     .badge-radios { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 701px) and (max-width: 1024px) {
+    :root { --gx: 18px; }
+    .headcol { max-width: calc(100% - 440px); }
+    h1 { font-size: 22px; }
+    .sub { font-size: 8px; max-width: 260px; }
+    #progSlot { width: 420px; height: 96px; }
+    #prog { font-size: 8px; --lab: 116px !important; }
+    #prog .row { height: 10px; }
+    .grid { top: calc(var(--nav-clearance) + 108px); column-gap: 12px; row-gap: 16px; }
+    figcaption { font-size: 9px; }
+    #prog.hud { font-size: 8px; --lab: 126px !important; }
+    #prog.hud .row { height: 10px; }
+    #prog.hud .rowsbg { inset: -18px -10px -7px -10px; }
+    #quick-consult { display: none !important; }
   }
 </style>
 <script type="importmap">
@@ -446,22 +494,8 @@
 <canvas id="gl"></canvas>
 <div id="cad-hud"><div class="ch-c tl"></div><div class="ch-c tr"></div><div class="ch-c bl"></div><div class="ch-c br"></div></div>
 
-<!-- Top Navigation Bar -->
-<header class="bar">
-  <div class="brand-wrap">
-    <div class="brand-logo-badge">
-      <img src="assets/inyati_logo.jpg" alt="Inyati African Lion Crest" />
-    </div>
-    <div class="brand-meta">
-      <div class="brand-title">Inyati Turnkey</div>
-      <div class="brand-sub">Construction &amp; Maintenance <span class="nhbrc">NHBRC</span></div>
-    </div>
-  </div>
-  <div class="nav-actions">
-    <a class="phone-link" href="tel:+27118457000"><i>✆</i> +27 (0)11 845 7000</a>
-    <button class="cta quote-trigger" type="button">Request a Turnkey Quote</button>
-  </div>
-</header>
+<!-- Top Navigation Bar removed: unified with main webpage navigation tab -->
+
 
 <!-- Main CAD Sequence Sheet -->
 <div id="sheet">
@@ -595,8 +629,8 @@
   </div>
 </div>
 
-<script src="js/programme.js"></script>
-<script type="module" src="js/main.js"></script>
+<script src="js/programme.js?v=20261105_02"></script>
+<script type="module" src="js/main.js?v=20261105_02"></script>
 <script>
   // Turnkey Quote Modal Interactive Controls
   const modal = document.getElementById('quoteModal');

@@ -76,53 +76,169 @@ scene.add(buildWorld({ R, T, phone: PHONE }));
 const stage = buildStage(R);
 scene.add(stage, sky);
 
-// High-fidelity BlenderKit Hi-Fi Floorstanding Speakers flanking Second-Floor Entertainment Center
+// High-fidelity Floorstanding Loudspeakers flanking Second-Floor Entertainment Center
 const speakersGroup = new THREE.Group();
 speakersGroup.visible = false;
 scene.add(speakersGroup);
 
-const gltfLoader = new GLTFLoader();
-gltfLoader.load('assets/hifi_speaker_clean.glb', (gltf) => {
-  const model = gltf.scene;
+function createProceduralSpeaker(R) {
+  const sp = new THREE.Group();
 
-  // Scale: 1.25m height / 1.767m native GLB height
-  const scale = 1.25 / 1.767;
+  // 1. Heavy Isolation Plinth with Spikes
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.04, 0.36), R.speakerCab);
+  plinth.position.y = 0.02;
+  sp.add(plinth);
 
-  // Clone TWO independent speaker instances
-  const leftSpeaker = model.clone();
-  const rightSpeaker = model.clone();
-
-  // Left Speaker: placed at z = -1.75, angled inward ~14 deg towards center seating
-  leftSpeaker.scale.setScalar(scale);
-  leftSpeaker.position.set(4.31, 3.20, -1.75);
-  leftSpeaker.rotation.y = Math.PI * 0.5 - 0.25;
-
-  // Right Speaker: placed at z = 2.85, angled inward ~14 deg towards center seating
-  rightSpeaker.scale.setScalar(scale);
-  rightSpeaker.position.set(4.31, 3.20, 2.85);
-  rightSpeaker.rotation.y = Math.PI * 0.5 + 0.25;
-
-  // Configure materials, envMap, shadows on the cloned instances AFTER cloning
-  [leftSpeaker, rightSpeaker].forEach((sp) => {
-    sp.traverse((o) => {
-      if (o.isMesh) {
-        o.castShadow = true;
-        o.receiveShadow = true;
-        if (o.material) {
-          o.material.envMap = ENV;
-          o.material.envMapIntensity = 0.8;
-          o.material.needsUpdate = true;
-        }
-      }
-    });
-    speakersGroup.add(sp);
+  // 4 Brass Isolation Spikes
+  const spikeGeo = new THREE.ConeGeometry(0.016, 0.024, 12);
+  spikeGeo.rotateX(Math.PI);
+  [[-0.13, -0.15], [0.13, -0.15], [-0.13, 0.15], [0.13, 0.15]].forEach(([sx, sz]) => {
+    const spike = new THREE.Mesh(spikeGeo, R.brass);
+    spike.position.set(sx, -0.012, sz);
+    sp.add(spike);
   });
 
-  speakersGroup.visible = U.real.value >= 30.6;
-  renderer.shadowMap.needsUpdate = true;
-}, undefined, (err) => {
-  console.warn('Could not load hifi speaker GLTF:', err);
-});
+  // 2. Main Acoustic Cabinet Tower
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.20, 0.32), R.speakerCab);
+  cab.position.y = 0.64;
+  sp.add(cab);
+
+  // Walnut Architectural Wood Cheeks
+  const cheekGeo = new THREE.BoxGeometry(0.015, 1.18, 0.33);
+  const leftCheek = new THREE.Mesh(cheekGeo, R.walnut);
+  leftCheek.position.set(-0.145, 0.64, 0);
+  const rightCheek = new THREE.Mesh(cheekGeo, R.walnut);
+  rightCheek.position.set(0.145, 0.64, 0);
+  sp.add(leftCheek, rightCheek);
+
+  // 3. Acoustic Front Baffle
+  const baffle = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.16, 0.015), R.charcoal);
+  baffle.position.set(0, 0.64, 0.165);
+  sp.add(baffle);
+
+  // 4. Drivers (facing +Z, so rotating around Y by Math.PI * 0.5 turns them to face +X into the room)
+  // High-Frequency Silk Dome Tweeter in Brass Waveguide at y = 1.08
+  const twGuide = new THREE.Mesh(new THREE.RingGeometry(0.018, 0.042, 24), R.brass);
+  twGuide.position.set(0, 1.08, 0.174);
+  const twDomeGeo = new THREE.SphereGeometry(0.016, 16, 16, 0, Math.PI * 2, 0, Math.PI * 0.5);
+  twDomeGeo.rotateX(Math.PI * 0.5);
+  const twDome = new THREE.Mesh(twDomeGeo, R.charcoal);
+  twDome.position.set(0, 1.08, 0.174);
+  sp.add(twGuide, twDome);
+
+  // Midrange Driver with Warm Amber Woven Cone at y = 0.86
+  const midFrame = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.007, 12, 32), R.brass);
+  midFrame.position.set(0, 0.86, 0.174);
+  const midConeGeo = new THREE.ConeGeometry(0.058, 0.022, 24, 1, true);
+  midConeGeo.rotateX(-Math.PI * 0.5);
+  const midCone = new THREE.Mesh(midConeGeo, R.speakerCone);
+  midCone.position.set(0, 0.86, 0.166);
+  const midCapGeo = new THREE.SphereGeometry(0.015, 12, 12, 0, Math.PI * 2, 0, Math.PI * 0.5);
+  midCapGeo.rotateX(Math.PI * 0.5);
+  const midCap = new THREE.Mesh(midCapGeo, R.brass);
+  midCap.position.set(0, 0.86, 0.176);
+  sp.add(midFrame, midCone, midCap);
+
+  // Twin Long-Throw Bass Woofers at y = 0.60 and y = 0.34
+  [0.60, 0.34].forEach((wy) => {
+    const wooferFrame = new THREE.Mesh(new THREE.TorusGeometry(0.082, 0.008, 12, 32), R.charcoal);
+    wooferFrame.position.set(0, wy, 0.174);
+    const wooferConeGeo = new THREE.ConeGeometry(0.078, 0.028, 24, 1, true);
+    wooferConeGeo.rotateX(-Math.PI * 0.5);
+    const wooferCone = new THREE.Mesh(wooferConeGeo, R.speakerCone);
+    wooferCone.position.set(0, wy, 0.163);
+    const wooferCapGeo = new THREE.SphereGeometry(0.022, 12, 12, 0, Math.PI * 2, 0, Math.PI * 0.5);
+    wooferCapGeo.rotateX(Math.PI * 0.5);
+    const wooferCap = new THREE.Mesh(wooferCapGeo, R.brass);
+    wooferCap.position.set(0, wy, 0.175);
+    sp.add(wooferFrame, wooferCone, wooferCap);
+  });
+
+  // Bass Reflex Tuned Port at y = 0.14
+  const port = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.006, 12, 24), R.charcoal);
+  port.position.set(0, 0.14, 0.174);
+  sp.add(port);
+
+  // Inyati Brass Logo Badge at top center (y = 1.18)
+  const badge = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.018, 0.004), R.brass);
+  badge.position.set(0, 1.18, 0.174);
+  sp.add(badge);
+
+  sp.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = true;
+      o.receiveShadow = true;
+      o.userData.sets = { main: o.material, paper: null, nd: null };
+    }
+  });
+
+  return sp;
+}
+
+// Instantiate immediate baseline speakers so there is zero pop-in delay
+const leftSpeaker = createProceduralSpeaker(R);
+const rightSpeaker = createProceduralSpeaker(R);
+
+leftSpeaker.position.set(4.31, 3.20, -1.75);
+leftSpeaker.rotation.y = Math.PI * 0.5 - 0.25;
+
+rightSpeaker.position.set(4.31, 3.20, 2.85);
+rightSpeaker.rotation.y = Math.PI * 0.5 + 0.25;
+
+speakersGroup.add(leftSpeaker, rightSpeaker);
+speakersGroup.visible = U.real.value >= 30.0;
+
+// Also attempt loading the high-poly GLTF speaker asset with multiple URL fallbacks
+const gltfLoader = new GLTFLoader();
+const speakerUrls = [
+  'assets/hifi_speaker_clean.glb',
+  '/hero-3d/assets/hifi_speaker_clean.glb',
+  '/assets/hifi_speaker_clean.glb',
+];
+
+function tryLoadGLTF(idx = 0) {
+  if (idx >= speakerUrls.length) return;
+  gltfLoader.load(speakerUrls[idx], (gltf) => {
+    const model = gltf.scene;
+    const scale = 1.25 / 1.767;
+
+    const glbLeft = model.clone();
+    const glbRight = model.clone();
+
+    glbLeft.scale.setScalar(scale);
+    glbLeft.position.set(4.31, 3.20, -1.75);
+    glbLeft.rotation.y = Math.PI * 0.5 - 0.25;
+
+    glbRight.scale.setScalar(scale);
+    glbRight.position.set(4.31, 3.20, 2.85);
+    glbRight.rotation.y = Math.PI * 0.5 + 0.25;
+
+    [glbLeft, glbRight].forEach((sp) => {
+      sp.traverse((o) => {
+        if (o.isMesh) {
+          o.castShadow = true;
+          o.receiveShadow = true;
+          o.userData.sets = { main: o.material, paper: null, nd: null };
+          if (o.material) {
+            o.material.envMap = ENV;
+            o.material.envMapIntensity = 0.8;
+            o.material.needsUpdate = true;
+          }
+        }
+      });
+    });
+
+    while (speakersGroup.children.length > 0) {
+      speakersGroup.remove(speakersGroup.children[0]);
+    }
+    speakersGroup.add(glbLeft, glbRight);
+    speakersGroup.visible = U.real.value >= 30.0;
+    renderer.shadowMap.needsUpdate = true;
+  }, undefined, () => {
+    tryLoadGLTF(idx + 1);
+  });
+}
+tryLoadGLTF(0);
 setP(0.62); await raf();
 
 scene.fog = new THREE.Fog(SKY.am.hor.clone(), 160, 1400);
@@ -309,7 +425,7 @@ function lightFor(week) {
     l.intensity = 7.5 * l.userData.k * on;
   }
   R.shade.emissiveIntensity = 2.6 * sm(32.4, 37.6, week);
-  speakersGroup.visible = week >= 30.6;
+  speakersGroup.visible = week >= 30.0;
   // the sliding door steps in, then slides open for handover
   const door = stage.userData.door;
   door.position.x = 18.24 - 0.11 * sm(37.3, 37.55, week);
@@ -362,8 +478,20 @@ if (OFFLINE) { SEQ.real = true; SEQ.progress = 0; SEQ.shown = 0; }
 
 // ---------------------------------------------------------------- scroll
 const track = document.getElementById('track');
-track.style.height = (END.total + 1) * 100 + 'vh';
+if (track && window.self === window.top) track.style.height = (END.total + 1) * 100 + 'vh';
 if (Q.has('v')) { history.scrollRestoration = 'manual'; scrollTo(0, +Q.get('v') * innerHeight); }
+
+// Support smooth synchronization when embedded in the primary website
+window.__externalProgress = null;
+window.setScrollProgress = (p) => {
+  window.__externalProgress = clamp(p, 0, 1);
+};
+window.addEventListener('message', (event) => {
+  if (event.data && typeof event.data.scrollProgress === 'number') {
+    window.__externalProgress = clamp(event.data.scrollProgress, 0, 1);
+  }
+});
+
 let sv = scrollY / innerHeight, last = OFFLINE ? 0 : performance.now();
 
 // annotations inside drawing 01, positioned cleanly with a paper halo so lines never strike through text
@@ -435,7 +563,9 @@ function frame(now) {
   heroTick(now);
   if (now - last > 120 && S.drawT > 0) (window.__hitches || (window.__hitches = [])).push([Math.round(now - last), +sv.toFixed(2), +S.now.toFixed(1)]);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  const target = clamp(scrollY / innerHeight, 0, END.total);
+  const target = typeof window.__externalProgress === 'number'
+    ? clamp(window.__externalProgress * END.total, 0, END.total)
+    : clamp(scrollY / innerHeight, 0, END.total);
   sv = STILL ? target : sv + (target - sv) * (1 - Math.exp(-dt * 5.5));
   if (Math.abs(target - sv) < 1e-5) sv = target;
   const ps = clamp(sv / DIVE, 0, 1);
@@ -502,7 +632,8 @@ function frame(now) {
     else { prog.style.opacity = !diving ? 1 : 1 - clamp(z * 3, 0, 1); clock(S.now, S.drawT > 0 && !diving); }
   }
   const site = onSite && (!ending || sv < END.unpour[0] + 0.5);
-  bar.classList.toggle('over', site); document.body.classList.toggle('site', site);
+  if (bar) bar.classList.toggle('over', site);
+  document.body.classList.toggle('site', site);
   const chipTxt = chipFor(sv, week, pour, diving);
   if (chip.dataset.t !== chipTxt) { chip.innerHTML = chipTxt; chip.dataset.t = chipTxt; }
   chip.classList.toggle('on', !!chipTxt);
@@ -537,10 +668,16 @@ function frame(now) {
   pipe.show({ rect0: rectL, now: diving || ending ? 99 : S.now, glow: diving || ending ? 0 : 1, pour, realOn, realOnly });
 }
 function placeHud() {
-  const w = PHONE ? W - 28 : Math.min(580, W - 48);
-  prog.style.transform = 'none'; prog.style.width = w + 'px';
-  prog.style.left = (PHONE ? 14 : 24) + 'px';
-  prog.style.top = H - prog.querySelector('.rows').offsetHeight - (PHONE ? 20 : 26) + 'px';
+  const isMobile = W <= 600;
+  const isTablet = W > 600 && W <= 1024;
+  const rowsEl = prog.querySelector('.rows');
+  const rowsH = rowsEl && rowsEl.offsetHeight > 40 ? rowsEl.offsetHeight : (isMobile ? 80 : 96);
+  const bottomPad = isMobile ? 12 : (isTablet ? 18 : 24);
+  const w = isMobile ? Math.min(250, W - 130) : (isTablet ? Math.min(420, W - 160) : Math.min(580, W - 48));
+  prog.style.transform = 'none';
+  prog.style.width = w + 'px';
+  prog.style.left = (isMobile ? 10 : (isTablet ? 18 : 24)) + 'px';
+  prog.style.top = Math.max(88, H - rowsH - bottomPad) + 'px';
 }
 if (!OFFLINE) requestAnimationFrame(frame);
 const animStart = new WeakMap();

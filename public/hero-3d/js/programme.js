@@ -35,9 +35,11 @@
     `<figure class="tile"><div class="frame" data-num="${t.n}"></div><figcaption><span class="nm"><b>${t.n}</b>${t.name}</span><span class="wk">Wk ${pad(t.w0 + 1)}–${pad(t.w1)}</span></figcaption></figure>`).join('');
 
   // place the programme in the middle of the screen, larger, until the page is ready
-  const phone = innerWidth <= 700;
-  prog.style.setProperty('--lab', phone ? '104px' : '158px');
+  const isPhone = () => innerWidth <= 700;
+  prog.style.setProperty('--lab', isPhone() ? '104px' : '158px');
   SEQ.place = function (mode) {
+    const phone = isPhone();
+    prog.style.setProperty('--lab', phone ? '104px' : '158px');
     const slot = document.getElementById('progSlot').getBoundingClientRect();
     prog.style.left = slot.left + 'px'; prog.style.top = slot.top + 6 + 'px'; prog.style.width = slot.width + 'px';
     if (mode === 'loader') {

@@ -155,9 +155,9 @@ export const inyatiTransformations: TransformationProject[] = [
     afterDescription:
       'Pristine modern double-storey residence with charcoal standing-seam roofing, floor-to-ceiling double-glazed aluminium joinery, seamless paving, and manicured landscaping.',
     beforeImage:
-      'https://images.unsplash.com/photo-1541888946425-d0fbb18615f8?auto=format&fit=crop&w=1200&q=80',
+      '/assets/residential_before.jpg',
     afterImage:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+      '/assets/residential_after.jpg',
     keySpecs: [
       '380 m² Floor Area',
       'PIRB-Certified Solar Geyser Plumbing',
@@ -181,9 +181,9 @@ export const inyatiTransformations: TransformationProject[] = [
     afterDescription:
       '4mm heat-fused torch-on dual membrane with reflective bitumen coating, modern graphite facade coating, and acoustically insulated drywalling.',
     beforeImage:
-      'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
+      '/assets/commercial_before.jpg',
     afterImage:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+      '/assets/commercial_after.jpg',
     keySpecs: [
       '1,200 m² Torch-On Waterproofing',
       '10-Year Water-Tightness Guarantee',
@@ -207,9 +207,9 @@ export const inyatiTransformations: TransformationProject[] = [
     afterDescription:
       'Striking contemporary single-storey residence with charcoal concrete tile roof, rendered perimeter walls, automated motor gate, and paved driveway.',
     beforeImage:
-      'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80',
+      '/assets/key_inhand_before.jpg',
     afterImage:
-      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
+      '/assets/key_inhand_after.jpg',
     keySpecs: [
       '265 m² Living Footprint',
       'Open-Plan Kitchen & Scullery',
@@ -229,7 +229,7 @@ export const inyatiProjects: ProjectShowcase[] = [
     description:
       'Multi-level architectural home engineered for coastal wind loads, featuring exposed off-shutter concrete, marine-grade aluminium, and seamless indoor-outdoor living.',
     image:
-      'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80',
+      '/assets/project_atlantic_villa.jpg',
     tags: ['Coastal Build', 'Turnkey', 'Off-Shutter Concrete'],
     scope: 'Full Structural Build & Finishes',
   },
@@ -242,7 +242,7 @@ export const inyatiProjects: ProjectShowcase[] = [
     description:
       'Turnkey commercial renovation including acoustic board ceilings, executive boardrooms with glass partitions, heavy-traffic vinyl flooring, and emergency plumbing upgrades.',
     image:
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80',
+      '/assets/project_sandton_fitout.jpg',
     tags: ['Commercial', 'Fit-Out', 'PIRB Plumbing'],
     scope: 'Interior Renovation & HVAC Integration',
   },
@@ -255,7 +255,7 @@ export const inyatiProjects: ProjectShowcase[] = [
     description:
       'Complete strip-and-rebuild of 1,800m² damaged industrial roofing, installation of heavy-gauge Chromadek IBR sheeting, and custom fabricated box gutters.',
     image:
-      'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=1000&q=80',
+      '/assets/project_durban_roof.jpg',
     tags: ['Industrial Roofing', 'Chromadek', 'Waterproofing'],
     scope: '1,800m² Roof Overhaul',
   },
@@ -268,7 +268,7 @@ export const inyatiProjects: ProjectShowcase[] = [
     description:
       'Turnkey family home built to strict estate architectural guidelines, featuring exposed timber rafters, charcoal face brick accents, and solar-ready electrical infrastructure.',
     image:
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80',
+      '/assets/project_centurion_farmhouse.jpg',
     tags: ['Estate Build', 'Design-Build', 'Full Turnkey'],
     scope: 'Foundation to Roof Construction',
   },
@@ -281,7 +281,7 @@ export const inyatiProjects: ProjectShowcase[] = [
     description:
       'High-end interior fitment featuring large-format travertine tiling, bespoke bathroom vanity plumbing, skimmed ceilings, and exterior stone cladding.',
     image:
-      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=80',
+      '/assets/project_stellenbosch_lodge.jpg',
     tags: ['Luxury Finishes', 'Tiling', 'Plumbing'],
     scope: 'Interior Trades & Stone Cladding',
   },
@@ -294,7 +294,7 @@ export const inyatiProjects: ProjectShowcase[] = [
     description:
       'Engineered concrete hardstandings, heavy-vehicle loading bays, and administrative offices with steel truss canopy and complete perimeter security walls.',
     image:
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80',
+      '/assets/project_polokwane_logistics.jpg',
     tags: ['Limpopo Projects', 'Concrete Slab', 'Industrial'],
     scope: 'Civil Works & Turnkey Admin Block',
   },

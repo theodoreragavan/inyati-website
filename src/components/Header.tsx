@@ -26,12 +26,12 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
   }, []);
 
   const navLinks = [
+    { label: 'Master Builder', href: '#about' },
     { label: 'Turnkey Services', href: '#services' },
     { label: 'Before & After', href: '#before-after' },
     { label: '5-Stage Protocol', href: '#process' },
     { label: 'Regional Hubs', href: '#coverage' },
     { label: 'Portfolio', href: '#portfolio' },
-    { label: 'Master Builder', href: '#about' },
   ];
 
   return (
@@ -76,12 +76,16 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo Badge */}
           <a href="#" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#f37324] to-[#b45309] p-0.5 shadow-md group-hover:scale-105 transition-transform">
-              <div className="w-full h-full bg-[#181714] rounded-[6px] flex items-center justify-center">
-                <span className="font-bold text-[#f37324] text-base tracking-tighter">IN</span>
-              </div>
+            <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#f37324]/50 shadow-md group-hover:scale-105 transition-transform bg-[#181714] flex items-center justify-center flex-shrink-0">
+              <img
+                src="/assets/inyati_logo.jpg"
+                alt="Inyati Turnkey Construction & Maintenance"
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = '/hero-3d/assets/inyati_logo.jpg';
+                }}
+              />
             </div>
             <div>
               <div className="flex items-center gap-2">

@@ -15,7 +15,17 @@ const DEG = Math.PI / 180;
 // h the half height of the frame at the target, fov the lens. The frame is mapped onto `rect` (css px) of
 // a W by H screen, and the frustum is extended off centre to cover the whole screen.
 export function aim(cam, s, rect, W, H) {
-  const t = Math.tan(s.fov * DEG / 2), D = s.h / t;
+  const aspect = rect.w / rect.h;
+  // Responsive horizontal framing compensation for mobile and tablet:
+  // When aspect ratio is narrow (< 1.35) during 3D walkthrough (s.fov > 10), standard vertical FOV projection
+  // severely compresses the horizontal angle of view (wx = wy * aspect),
+  // causing the building, scaffold, and crane to be clipped off laterally.
+  // For 2D CAD tile drawing (s.fov <= 10, e.g. K0 with fov = 2), aspectCorr must remain 1.0 to preserve
+  // the exact isometric architectural projection onto each tile frame.
+  const isWalkthrough = s.fov > 10;
+  const aspectCorr = isWalkthrough && aspect < 1.35 ? Math.min(1.85, 1.35 / aspect) : 1.0;
+
+  const t = Math.tan(s.fov * DEG / 2) * aspectCorr, D = s.h / t;
   const az = s.az * DEG, el = s.el * DEG;
   cam.position.set(s.T.x + Math.cos(el) * Math.cos(az) * D, s.T.y + Math.sin(el) * D, s.T.z + Math.cos(el) * Math.sin(az) * D);
   cam.up.set(0, 1, 0); cam.lookAt(s.T); cam.updateMatrixWorld();

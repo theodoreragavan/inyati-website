@@ -110,7 +110,7 @@ export default function BeforeAfterSlider({ onOpenConsultation }: BeforeAfterSli
           </div>
 
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1d1c19] tracking-tight">
-            Before & After Architectural Transformations
+            Design Metamorphosis: Concept to Completion
           </h2>
 
           <p className="mt-2 text-sm text-[#57534e] leading-relaxed">

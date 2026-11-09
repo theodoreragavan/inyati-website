@@ -4,16 +4,6 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
-import { inyatiCompanyInfo } from '../data/inyatiContent.ts';
-import { generateWhatsAppUrl } from '../utils/whatsapp.ts';
-import {
-  MessageCircle,
-  FileCheck2,
-  ChevronDown,
-  Sparkles,
-  Layers,
-  ArrowRight,
-} from 'lucide-react';
 
 interface Hero3DProps {
   onOpenConsultation?: () => void;
@@ -35,7 +25,7 @@ export default function Hero3D({ onOpenConsultation }: Hero3DProps) {
 
     // Synchronize parent scroll with the 3D construction timeline
     const handleScroll = () => {
-      if (!containerRef.current || !iframeRef.current) return;
+      if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
       const totalScrollable = rect.height - window.innerHeight;
       if (totalScrollable <= 0) return;
@@ -46,13 +36,12 @@ export default function Hero3D({ onOpenConsultation }: Hero3DProps) {
 
       // Pass scroll position down to the 3D viewport window
       try {
-        const iframeWin = iframeRef.current.contentWindow;
-        if (iframeWin && iframeWin.document) {
-          const iframeTrack = iframeWin.document.getElementById('track');
-          if (iframeTrack) {
-            const iframeMaxScroll = iframeTrack.offsetHeight - iframeWin.innerHeight;
-            iframeWin.scrollTo(0, progress * iframeMaxScroll);
+        const iframeWin = iframeRef.current?.contentWindow;
+        if (iframeWin) {
+          if (typeof (iframeWin as any).setScrollProgress === 'function') {
+            (iframeWin as any).setScrollProgress(progress);
           }
+          iframeWin.postMessage({ scrollProgress: progress }, '*');
         }
       } catch {
         // Cross-origin fallback handled gracefully
@@ -68,49 +57,35 @@ export default function Hero3D({ onOpenConsultation }: Hero3DProps) {
     };
   }, [onOpenConsultation]);
 
-  const scrollToServices = () => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    window.scrollTo({
-      top: scrollTop + rect.height - 40,
-      behavior: 'smooth',
-    });
-  };
-
-  const directWhatsAppUrl = generateWhatsAppUrl({
-    phone: inyatiCompanyInfo.whatsappNumber,
-    notes: 'Hi Yathin, I explored the interactive 3D construction sequence on your website and would like to quote a turnkey project.',
-  });
-
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[320vh] bg-[#f2efe7]"
+      className="relative w-full h-[580vh] sm:h-[320vh] bg-[#f2efe7]"
       id="hero-3d-experience"
     >
       {/* Pinned Viewport Container */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        {/* Full-Bleed 3D Engine Frame */}
+        {/* Full-Bleed 3D Engine Frame - pointer-events-none ensures window wheel & touch gestures scroll the main webpage seamlessly without scroll-jacking or jumping */}
         <iframe
           ref={iframeRef}
-          src="/hero-3d/index.html"
+          src="/hero-3d/index.html?v=20261105_02"
           title="Inyati Flat-to-3D Interactive Construction Engine"
-          className="w-full h-full border-0 select-none"
+          className="w-full h-full border-0 select-none pointer-events-none"
           loading="eager"
+          onLoad={() => {
+            try {
+              const iframeWin = iframeRef.current?.contentWindow;
+              if (iframeWin) {
+                if (typeof (iframeWin as any).setScrollProgress === 'function') {
+                  (iframeWin as any).setScrollProgress(scrollProgress);
+                }
+                iframeWin.postMessage({ scrollProgress: scrollProgress }, '*');
+              }
+            } catch {
+              // Ignore
+            }
+          }}
         />
-
-        {/* Minimal Float Controls for Direct Jump */}
-        <div className="absolute right-4 bottom-4 z-20 flex items-center gap-2 pointer-events-auto">
-          <button
-            onClick={scrollToServices}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-[#1d1c19]/90 hover:bg-[#1d1c19] text-[#f2efe7] border border-[#1d1c19] text-[10.5px] font-mono font-bold uppercase tracking-wider shadow-lg transition-all hover:-translate-y-0.5"
-            title="Scroll directly down to Trust, Services & Pricing"
-          >
-            <span>Skip to Services</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#e85d04]" />
-          </button>
-        </div>
       </div>
     </div>
   );
