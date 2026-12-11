@@ -93,6 +93,8 @@ export interface CompanyInfo {
   };
   licensing: {
     pirbRegistered: boolean;
+    nhbrcRegistered: boolean;
+    nhbrcRegNumber: string;
     nhbrcInProgress: boolean;
     outsuranceCover: boolean;
     publicLiabilityAmount: string;

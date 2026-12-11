@@ -5,7 +5,6 @@ import {
   Mail,
   MapPin,
   ShieldCheck,
-  HardHat,
   ArrowUp,
 } from 'lucide-react';
 
@@ -104,13 +103,21 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-lg bg-[#1c1b18] border border-[#2d2b27]">
-                <div className="flex items-center gap-1.5 text-[#d6d3d1] font-semibold text-[11px]">
-                  <HardHat className="w-3.5 h-3.5" />
-                  NHBRC Enrolled
+              <div className="p-2.5 rounded-lg bg-[#1c1b18] border border-[#2d2b27] flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded bg-white p-0.5 flex-shrink-0 flex items-center justify-center overflow-hidden">
+                  <img
+                    src="/assets/nhbrc_logo.jpg"
+                    alt="NHBRC Registered Logo"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
-                <div className="text-[10px] text-[#78716c] mt-0.5">
-                  National Home Builders Registration Council Standards
+                <div className="min-w-0">
+                  <div className="text-[#f37324] font-semibold text-[11px] leading-tight">
+                    NHBRC Registered · #{inyatiCompanyInfo.licensing.nhbrcRegNumber}
+                  </div>
+                  <div className="text-[10px] text-[#78716c] mt-0.5 leading-snug">
+                    National Home Builders Registration Council
+                  </div>
                 </div>
               </div>
 

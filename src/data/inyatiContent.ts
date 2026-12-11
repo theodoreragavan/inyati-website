@@ -28,12 +28,14 @@ export const inyatiCompanyInfo: CompanyInfo = {
   },
   licenses: {
     pirb: 'PIRB Registered Contractor (Plumbing Industry Registration Board)',
-    nhbrc: 'NHBRC Enrollment in Progress (National Home Builders Registration Council)',
+    nhbrc: 'NHBRC Registered Home Builder · Reg. No. 4000027018 (National Home Builders Registration Council)',
     insurance: 'Fully Insured with OUTsurance Public Liability Protection',
   },
   licensing: {
     pirbRegistered: true,
-    nhbrcInProgress: true,
+    nhbrcRegistered: true,
+    nhbrcRegNumber: '4000027018',
+    nhbrcInProgress: false,
     outsuranceCover: true,
     publicLiabilityAmount: 'R5,000,000',
   },

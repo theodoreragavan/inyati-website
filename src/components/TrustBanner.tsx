@@ -23,10 +23,11 @@ export default function TrustBanner() {
     },
     {
       icon: BadgeCheck,
-      title: 'PIRB Registered & Warranted',
-      badge: 'Plumbing & Structural',
+      logoSrc: '/assets/nhbrc_logo.jpg',
+      title: 'NHBRC & PIRB Registered',
+      badge: `NHBRC #${inyatiCompanyInfo.licensing.nhbrcRegNumber}`,
       description:
-        'Registered with the Plumbing Industry Registration Board (PIRB) and actively enrolled with NHBRC. All builds carry statutory structural warranties.',
+        `Registered with the National Home Builders Registration Council (Reg. No. ${inyatiCompanyInfo.licensing.nhbrcRegNumber}) and PIRB. All builds carry statutory structural warranties.`,
     },
     {
       icon: ShieldCheck,
@@ -70,9 +71,19 @@ export default function TrustBanner() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-[#f2ede4] border border-[#ded7cb] flex items-center justify-center text-[#e85d04]">
-                      <Icon className="w-5 h-5" />
-                    </div>
+                    {'logoSrc' in pillar && pillar.logoSrc ? (
+                      <div className="w-11 h-11 rounded-lg bg-white border border-[#ded7cb] p-1 flex items-center justify-center overflow-hidden">
+                        <img
+                          src={pillar.logoSrc}
+                          alt="NHBRC Registered Builder Logo"
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-10 h-10 rounded-lg bg-[#f2ede4] border border-[#ded7cb] flex items-center justify-center text-[#e85d04]">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                    )}
                     <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#f2ede4] text-[#c25e19] border border-[#ded7cb]">
                       {pillar.badge}
                     </span>

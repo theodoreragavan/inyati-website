@@ -88,6 +88,29 @@ export default function HeritageSection({ onOpenConsultation }: HeritageSectionP
 
             {/* Core Credential Highlights */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div className="sm:col-span-2 p-3.5 rounded-lg bg-[#f8f6f0] border border-[#ded7cb] flex items-center gap-3.5">
+                <div className="w-14 h-14 rounded-md bg-white border border-[#ded7cb] p-1 flex-shrink-0 flex items-center justify-center shadow-xs">
+                  <img
+                    src="/assets/nhbrc_logo.jpg"
+                    alt="NHBRC Registered - National Home Builders Registration Council"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-0.5">
+                    <span className="font-bold text-[#1d1c19] text-xs">
+                      NHBRC Registered Home Builder
+                    </span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#eee9df] border border-[#dcd6ca] text-[#c25e19]">
+                      Reg. No. {inyatiCompanyInfo.licensing.nhbrcRegNumber}
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-[#57534e] block">
+                    Enrolled with the National Home Builders Registration Council for full structural integrity and statutory homeowner warranties.
+                  </span>
+                </div>
+              </div>
+
               <div className="p-3.5 rounded-lg bg-[#f8f6f0] border border-[#ded7cb]">
                 <span className="font-bold text-[#1d1c19] block text-xs mb-1">
                   PIRB Registered Contractor
