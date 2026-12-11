@@ -47,7 +47,7 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
             <span className="text-[#44403c] hidden md:inline">•</span>
             <span className="text-[#a8a29e] hidden md:inline flex items-center gap-1">
               <MapPin className="w-3 h-3 text-[#78716c]" />
-              Dual Hubs: Western Cape & Gauteng
+              Western Cape · Gauteng · Limpopo
             </span>
           </div>
 

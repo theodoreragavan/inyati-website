@@ -44,7 +44,7 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#f2ede4] border border-[#ded7cb] text-[#292524]">
               <MapPin className="w-3.5 h-3.5 text-[#e85d04]" />
-              <span>Burgundy Estate CPT & Gauteng Hubs</span>
+              <span>Western Cape · Gauteng (PTA/Midrand/Centurion) · Limpopo</span>
             </span>
           </div>
 

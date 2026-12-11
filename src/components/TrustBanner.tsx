@@ -56,7 +56,7 @@ export default function TrustBanner() {
             The Inyati Standard of Trust
           </h2>
           <p className="mt-2 text-sm text-[#57534e] leading-relaxed">
-            Building a home or commercial property is a major life investment. Here is our binding commitment to every client across the Western Cape and Gauteng.
+            Building a home or commercial property is a major life investment. Here is our binding commitment to every client across the Western Cape, Gauteng, and Limpopo.
           </p>
         </div>
 

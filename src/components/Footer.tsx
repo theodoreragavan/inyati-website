@@ -83,6 +83,11 @@ export default function Footer() {
                 </span>
               </li>
             </ul>
+
+            <div className="pt-2 border-t border-[#262420]/80 text-[11px] text-[#78716c] leading-relaxed">
+              <span className="text-[#d6d3d1] font-semibold block mb-0.5">Active Construction Areas:</span>
+              Western Cape, Centurion, Pretoria, Midrand &amp; Limpopo Province
+            </div>
           </div>
 
           {/* Col 3: Licenses & Assurance */}
@@ -159,7 +164,7 @@ export default function Footer() {
           <div className="flex items-center gap-4 text-[11px]">
             <span>SANS 10400 Compliant</span>
             <span>•</span>
-            <span>Western Cape & Gauteng</span>
+            <span>Western Cape · Gauteng · Limpopo</span>
             <span>•</span>
             <span>South Africa</span>
           </div>

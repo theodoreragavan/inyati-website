@@ -153,7 +153,7 @@ export default function ConsultationModal({
                     required
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    placeholder="e.g. Burgundy Estate, Sandton..."
+                    placeholder="e.g. Burgundy Estate, Centurion, Pretoria, Midrand, Limpopo..."
                     className="w-full pl-9 pr-3 py-2 bg-[#141311] border border-[#2d2b27] rounded-lg text-xs text-[#fbf9f5] placeholder-[#78716c] focus:outline-none focus:border-[#e85d04]"
                   />
                 </div>

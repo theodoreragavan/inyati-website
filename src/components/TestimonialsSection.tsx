@@ -39,7 +39,7 @@ export default function TestimonialsSection({ onOpenConsultation }: Testimonials
               Real Builds, Real Homeowners
             </h3>
             <p className="mt-1 text-xs sm:text-sm text-[#57534e]">
-              Feedback from private clients and commercial managers across Gauteng and the Western Cape.
+              Signed completion feedback from verified homeowners across the Western Cape.
             </p>
           </div>
 
@@ -50,25 +50,30 @@ export default function TestimonialsSection({ onOpenConsultation }: Testimonials
                 className="bg-[#f8f6f0] rounded-xl p-6 border border-[#ded7cb] shadow-sm flex flex-col justify-between hover:border-[#e85d04]/60 transition-all hover:-translate-y-0.5"
               >
                 <div>
-                  <div className="flex items-center gap-1 text-[#e85d04] mb-3">
-                    {[...Array(review.rating)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                    ))}
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex items-center gap-1 text-[#e85d04]">
+                      {[...Array(review.rating)].map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                      ))}
+                    </div>
+                    <span className="text-[10px] font-medium text-[#78716c]">
+                      {review.verifiedSource} · {review.date}
+                    </span>
                   </div>
                   <p className="text-xs text-[#292524] italic leading-relaxed mb-6">
                     "{review.quote}"
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#ded7cb]/80 flex items-center justify-between">
+                <div className="pt-4 border-t border-[#ded7cb]/80 flex items-center justify-between gap-3">
                   <div>
                     <div className="text-xs font-bold text-[#1d1c19]">{review.clientName}</div>
                     <div className="text-[11px] text-[#78716c] flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-[#e85d04]" />
+                      <MapPin className="w-3 h-3 text-[#e85d04] flex-shrink-0" />
                       <span>{review.location}</span>
                     </div>
                   </div>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#eee9df] text-[#57534e]">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#eee9df] text-[#57534e] text-right">
                     {review.projectType}
                   </span>
                 </div>

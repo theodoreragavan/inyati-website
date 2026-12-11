@@ -35,7 +35,7 @@ export default function HeritageSection({ onOpenConsultation }: HeritageSectionP
           <div className="lg:col-span-5 relative">
             <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-[#d6cbba] shadow-lg bg-[#f2ede4]">
               <img
-                src="/assets/yathin_maharaj.jpg"
+                src="/assets/yathin_maharaj.jpg?v=2"
                 alt="Yathin Maharaj - Managing Director & Master Builder"
                 className="w-full h-full object-cover object-top"
               />
@@ -79,10 +79,10 @@ export default function HeritageSection({ onOpenConsultation }: HeritageSectionP
                 Inyati was founded by <strong className="text-[#1d1c19]">Yathin Maharaj</strong>, whose roots in the South African construction industry started in Durban. Learning under his father—who supplied structural waterproofing to hardware merchants across Durban—Yathin was taught the trade from the foundation up: how to seal roofs against severe weather, how to price materials honestly, and the timeless importance of keeping your word on site.
               </p>
               <p>
-                In 2008, Yathin started contracting independently in Johannesburg. Over two decades, he built a permanent, highly disciplined crew executing residential new builds, foundation-to-roof projects, and commercial overhauls across Sandton, Midrand, Centurion, and Limpopo.
+                In 2008, Yathin started contracting independently in Johannesburg. Over two decades, he built a permanent, highly disciplined crew executing residential new builds, foundation-to-roof projects, and commercial overhauls across <strong className="text-[#1d1c19]">Sandton, Midrand, Centurion, Pretoria, and Limpopo Province</strong>.
               </p>
               <p>
-                Today, based in <strong className="text-[#1d1c19]">Burgundy Estate, Western Cape</strong> with active operations across Gauteng, Inyati delivers complete turnkey peace of mind. When you build with Inyati, you don't deal with sales reps—you speak directly with Yathin on site.
+                Today, based in <strong className="text-[#1d1c19]">Burgundy Estate, Western Cape</strong> with active construction operations across <strong className="text-[#1d1c19]">Gauteng (Midrand, Centurion, Pretoria) and Limpopo Province</strong>, Inyati delivers complete turnkey peace of mind. When you build with Inyati, you don't deal with sales reps—you speak directly with Yathin on site.
               </p>
             </div>
 
@@ -127,7 +127,7 @@ export default function HeritageSection({ onOpenConsultation }: HeritageSectionP
                 <span>WhatsApp Yathin</span>
               </a>
               <span className="text-[#a8a29e] hidden sm:inline">·</span>
-              <span className="text-[#57534e]">Burgundy Estate & Gauteng Operational Hubs</span>
+              <span className="text-[#57534e]">Western Cape · Centurion · Pretoria · Midrand · Limpopo</span>
             </div>
           </div>
         </div>

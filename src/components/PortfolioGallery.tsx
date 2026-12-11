@@ -35,7 +35,7 @@ export default function PortfolioGallery() {
               Craftsmanship Across South Africa
             </h2>
             <p className="mt-2 text-sm text-[#57534e] max-w-2xl leading-relaxed">
-              A curated selection of our turnkey builds, residential extensions, and commercial overhauls across Gauteng and the Western Cape.
+              A curated selection of our turnkey builds, residential extensions, and commercial overhauls across the Western Cape, Gauteng (Centurion, Pretoria, Midrand), and Limpopo.
             </p>
           </div>
 

@@ -157,14 +157,27 @@ export default function BeforeAfterSlider({ onOpenConsultation }: BeforeAfterSli
                 loading="lazy"
               />
 
-              {/* "AFTER" Badge */}
-              <div className="absolute top-4 right-4 z-10 px-3 py-1 rounded bg-[#1d1c19]/80 backdrop-blur-md border border-[#38352f] text-white text-[11px] font-bold tracking-wider uppercase">
-                Completed Handover
+              {/* "AFTER" Badge (Confined strictly to the After side of the slider) */}
+              <div
+                className="absolute inset-0 pointer-events-none overflow-hidden"
+                style={{
+                  clipPath: `polygon(${sliderPosition}% 0, 100% 0, 100% 100%, ${sliderPosition}% 100%)`,
+                  WebkitClipPath: `polygon(${sliderPosition}% 0, 100% 0, 100% 100%, ${sliderPosition}% 100%)`,
+                }}
+              >
+                <div
+                  className="absolute top-4 right-4 z-10 px-3 py-1 rounded bg-[#1d1c19]/80 backdrop-blur-md border border-[#38352f] text-white text-[11px] font-bold tracking-wider uppercase transition-opacity duration-150"
+                  style={{
+                    opacity: sliderPosition > 75 ? Math.max(0, (90 - sliderPosition) / 15) : 1,
+                  }}
+                >
+                  Completed Handover
+                </div>
               </div>
 
               {/* Before Image (Clipped layer) */}
               <div
-                className="absolute inset-0 overflow-hidden"
+                className="absolute inset-0 overflow-hidden z-10"
                 style={{ width: `${sliderPosition}%` }}
               >
                 <img
@@ -178,15 +191,20 @@ export default function BeforeAfterSlider({ onOpenConsultation }: BeforeAfterSli
                   loading="lazy"
                 />
 
-                {/* "BEFORE" Badge */}
-                <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded bg-[#1d1c19]/80 backdrop-blur-md border border-[#38352f] text-[#d6d3d1] text-[11px] font-bold tracking-wider uppercase">
+                {/* "BEFORE" Badge (Confined strictly to the Before side of the slider) */}
+                <div
+                  className="absolute top-4 left-4 z-20 px-3 py-1 rounded bg-[#1d1c19]/80 backdrop-blur-md border border-[#38352f] text-[#d6d3d1] text-[11px] font-bold tracking-wider uppercase transition-opacity duration-150"
+                  style={{
+                    opacity: sliderPosition < 25 ? Math.max(0, (sliderPosition - 10) / 15) : 1,
+                  }}
+                >
                   Initial Site Condition
                 </div>
               </div>
 
               {/* Vertical Drag Handle Divider */}
               <div
-                className="absolute top-0 bottom-0 z-20 w-1 bg-white shadow-[0_0_12px_rgba(0,0,0,0.6)] cursor-ew-resize"
+                className="absolute top-0 bottom-0 z-30 w-1 bg-white shadow-[0_0_12px_rgba(0,0,0,0.6)] cursor-ew-resize"
                 style={{ left: `${sliderPosition}%` }}
               >
                 {/* Thumb pill */}
@@ -196,7 +214,7 @@ export default function BeforeAfterSlider({ onOpenConsultation }: BeforeAfterSli
               </div>
 
               {/* Subtle Drag Prompt Hint at bottom */}
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white/90 text-[10px] font-medium tracking-wide">
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 pointer-events-none px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white/90 text-[10px] font-medium tracking-wide">
                 Drag slider left/right to compare
               </div>
             </div>
